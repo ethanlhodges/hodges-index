@@ -2898,10 +2898,10 @@
     "val_edge": 3.1,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 74,
+    "winner": "Valparaiso"
   },
   "2026-11-28|UT Rio Grande Valley|UNLV": {
     "date": "2026-11-28",
@@ -2920,10 +2920,10 @@
     "val_edge": 5.7,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 76,
+    "p2": 99,
+    "winner": "UNLV"
   },
   "2026-11-28|Austin Peay|Furman": {
     "date": "2026-11-28",
@@ -2986,10 +2986,10 @@
     "val_edge": 5.3,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 82,
+    "p2": 88,
+    "winner": "Pepperdine"
   },
   "2026-11-28|Central Connecticut|Navy": {
     "date": "2026-11-28",
@@ -3008,10 +3008,10 @@
     "val_edge": 2.6,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 49,
+    "p2": 50,
+    "winner": "Navy"
   },
   "2026-11-28|Southeast Missouri St.|UMKC": {
     "date": "2026-11-28",
@@ -3030,10 +3030,10 @@
     "val_edge": 3.2,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 83,
+    "p2": 91,
+    "winner": "UMKC"
   },
   "2026-11-28|Northern Illinois|Eastern Illinois": {
     "date": "2026-11-28",
@@ -3052,10 +3052,10 @@
     "val_edge": 5.1,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 72,
+    "p2": 68,
+    "winner": "Northern Illinois"
   },
   "2026-11-28|North Carolina Central|Gardner Webb": {
     "date": "2026-11-28",
@@ -3074,9 +3074,9 @@
     "val_edge": 3.1,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 69,
+    "p2": 82,
+    "winner": "Gardner Webb"
   }
 }
