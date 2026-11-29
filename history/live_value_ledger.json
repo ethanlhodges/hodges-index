@@ -3118,10 +3118,10 @@
     "val_edge": 3.0,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 62,
+    "p2": 66,
+    "winner": "Massachusetts"
   },
   "2026-11-29|Howard|Charleston": {
     "date": "2026-11-29",
@@ -3140,10 +3140,10 @@
     "val_edge": 4.1,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 78,
+    "p2": 86,
+    "winner": "Charleston"
   },
   "2026-11-29|Radford|UMass Lowell": {
     "date": "2026-11-29",
@@ -3162,10 +3162,10 @@
     "val_edge": 2.7,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 76,
+    "p2": 69,
+    "winner": "Radford"
   },
   "2026-11-29|Florida Gulf Coast|New Orleans": {
     "date": "2026-11-29",
@@ -3206,10 +3206,10 @@
     "val_edge": 2.8,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 75,
+    "p2": 67,
+    "winner": "North Dakota"
   },
   "2026-11-29|Tarleton St.|Texas Southern": {
     "date": "2026-11-29",
@@ -3294,9 +3294,9 @@
     "val_edge": 3.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 46,
+    "p2": 71,
+    "winner": "Fairfield"
   }
 }
