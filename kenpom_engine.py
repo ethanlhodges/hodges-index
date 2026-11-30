@@ -110,6 +110,7 @@ def load_season_games(year_prefix: int):
             "t2": t2,
             "neutral": (int(g[7]) == 1),
             "poss": round(poss, 2),
+            "mins": float(box[1]) if box[1] else 200.0,
             "t1_pts": float(box[18]),
             "t2_pts": float(box[33]),
             "t1_3pm": float(box[6]),
@@ -366,9 +367,11 @@ def solve_model(
     def_d = def_d - mean_def
     mu_centered = mu + mean_off + mean_def
 
-    # 5. Ridge-Adjusted Tempo (AdjTempo)
-    mu_tempo = float(np.sum(w * poss) / np.sum(w))
-    yt = poss - mu_tempo
+    # 5. Ridge-Adjusted Tempo (AdjTempo — normalized to 40 regulation minutes / 200 player-minutes)
+    mins = np.array([g.get("mins", 200.0) for g in games], dtype=np.float64)
+    poss_40 = np.where(mins > 205.0, poss * (200.0 / mins), poss)
+    mu_tempo = float(np.sum(w * poss_40) / np.sum(w))
+    yt = poss_40 - mu_tempo
     At = np.zeros((n_teams, n_teams), dtype=np.float64)
     bt = np.zeros(n_teams, dtype=np.float64)
     np.add.at(At, (i1, i1), w)

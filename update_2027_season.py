@@ -223,7 +223,9 @@ def backfill_from_espn():
             c0, c1 = comp["competitors"][0], comp["competitors"][1]
             n0 = _espn_name_set(c0["team"])
             n1 = _espn_name_set(c1["team"])
-            espn_events.append((ev["id"], n0, n1, c0, c1))
+            ot_periods = max(0, int(ev.get("status", {}).get("period", 2) or 2) - 2)
+            player_mins = 200.0 + 25.0 * ot_periods
+            espn_events.append((ev["id"], n0, n1, c0, c1, player_mins, ot_periods))
 
         if not espn_events:
             continue
@@ -239,7 +241,7 @@ def backfill_from_espn():
             if not matches:
                 continue
 
-            ev_id, n0, n1, c0, c1 = matches[0]
+            ev_id, n0, n1, c0, c1, player_mins, ot_periods = matches[0]
             if t1_n in n0 or t2_n in n1:
                 comp1, comp2 = c0, c1
             elif t1_n in n1 or t2_n in n0:
@@ -281,14 +283,15 @@ def backfill_from_espn():
             winner = t1_raw if pts1 > pts2 else t2_raw
             loser = t2_raw if pts1 > pts2 else t1_raw
             hi_pts, lo_pts = int(max(pts1, pts2)), int(min(pts1, pts2))
+            ot_suffix = f" ({ot_periods}OT)" if ot_periods > 1 else (" (OT)" if ot_periods == 1 else "")
 
             box_arr = (
-                [str(g[1]), 200.0, t1_raw, t2_raw]
+                [str(g[1]), player_mins, t1_raw, t2_raw]
                 + stats1
                 + stats2
                 + [poss, "", winner, loser]
             )
-            g[24] = f"{winner}, {hi_pts}-{lo_pts}"
+            g[24] = f"{winner}, {hi_pts}-{lo_pts}{ot_suffix}"
             g[25] = poss
             g[50] = box_arr
             updated_games += 1
