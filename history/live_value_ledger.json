@@ -3096,10 +3096,10 @@
     "val_edge": 3.4,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 84,
+    "p2": 87,
+    "winner": "South Florida"
   },
   "2026-11-29|Loyola Chicago|Massachusetts": {
     "date": "2026-11-29",
@@ -3184,10 +3184,10 @@
     "val_edge": 3.4,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 95,
+    "p2": 86,
+    "winner": "Florida Gulf Coast"
   },
   "2026-11-29|North Dakota|Green Bay": {
     "date": "2026-11-29",
@@ -3228,10 +3228,10 @@
     "val_edge": 3.3,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 76,
+    "p2": 55,
+    "winner": "Tarleton St."
   },
   "2026-11-29|UTSA|SIU Edwardsville": {
     "date": "2026-11-29",
@@ -3250,10 +3250,10 @@
     "val_edge": 3.4,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 65,
+    "p2": 81,
+    "winner": "SIU Edwardsville"
   },
   "2026-11-29|Iona|Bryant": {
     "date": "2026-11-29",
@@ -3272,10 +3272,10 @@
     "val_edge": 1.8,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 72,
+    "p2": 83,
+    "winner": "Bryant"
   },
   "2026-11-29|Central Connecticut|Fairfield": {
     "date": "2026-11-29",
