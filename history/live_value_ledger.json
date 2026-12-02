@@ -3338,10 +3338,10 @@
     "val_edge": 3.1,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 74,
+    "p2": 61,
+    "winner": "Pittsburgh"
   },
   "2026-12-01|Wake Forest|LSU": {
     "date": "2026-12-01",
@@ -3470,10 +3470,10 @@
     "val_edge": 3.2,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 55,
+    "p2": 65,
+    "winner": "Fordham"
   },
   "2026-12-01|Pepperdine|Abilene Christian": {
     "date": "2026-12-01",
@@ -3514,10 +3514,10 @@
     "val_edge": 3.1,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 87,
+    "p2": 86,
+    "winner": "Mercer"
   },
   "2026-12-01|UNC Greensboro|VMI": {
     "date": "2026-12-01",
@@ -3536,10 +3536,10 @@
     "val_edge": 3.6,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 80,
+    "p2": 83,
+    "winner": "VMI"
   },
   "2026-12-01|New Haven|Delaware St.": {
     "date": "2026-12-01",
