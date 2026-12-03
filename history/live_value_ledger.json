@@ -3580,10 +3580,10 @@
     "val_edge": 2.8,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 72,
+    "p2": 75,
+    "winner": "Texas A&M"
   },
   "2026-12-02|Pacific|Nevada": {
     "date": "2026-12-02",
@@ -3602,10 +3602,10 @@
     "val_edge": 2.7,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 79,
+    "winner": "Nevada"
   },
   "2026-12-02|California|Utah": {
     "date": "2026-12-02",
@@ -3624,10 +3624,10 @@
     "val_edge": 6.0,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 78,
+    "p2": 74,
+    "winner": "California"
   },
   "2026-12-02|UNC Wilmington|Marshall": {
     "date": "2026-12-02",
@@ -3646,10 +3646,10 @@
     "val_edge": 3.7,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 86,
+    "p2": 75,
+    "winner": "UNC Wilmington"
   },
   "2026-12-02|Toledo|Ohio": {
     "date": "2026-12-02",
@@ -3668,10 +3668,10 @@
     "val_edge": 4.3,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 85,
+    "p2": 82,
+    "winner": "Toledo"
   },
   "2026-12-02|Massachusetts|Eastern Michigan": {
     "date": "2026-12-02",
@@ -3690,10 +3690,10 @@
     "val_edge": 3.0,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 68,
+    "winner": "Eastern Michigan"
   },
   "2026-12-02|Bowling Green|Kent St.": {
     "date": "2026-12-02",
@@ -3712,10 +3712,10 @@
     "val_edge": 3.2,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 74,
+    "p2": 82,
+    "winner": "Kent St."
   },
   "2026-12-02|Youngstown St.|Cleveland St.": {
     "date": "2026-12-02",
@@ -3734,10 +3734,10 @@
     "val_edge": 3.0,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 87,
+    "p2": 77,
+    "winner": "Youngstown St."
   },
   "2026-12-02|Houston Christian|Louisiana": {
     "date": "2026-12-02",
@@ -3756,10 +3756,10 @@
     "val_edge": 3.6,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 68,
+    "p2": 63,
+    "winner": "Houston Christian"
   },
   "2026-12-02|UMBC|Army": {
     "date": "2026-12-02",
@@ -3776,6 +3776,72 @@
     "vegas": "Army -3.5",
     "val_pick": "UMBC +3.5",
     "val_edge": 5.2,
+    "val_type": "Flip",
+    "model_version": "v1.1-4factor",
+    "ats_res": "W",
+    "p1": 72,
+    "p2": 58,
+    "winner": "UMBC"
+  },
+  "2026-12-03|Utah Valley|Long Beach St.": {
+    "date": "2026-12-03",
+    "date_label": "Thu, Dec 3",
+    "t1": "Utah Valley",
+    "r1": 143,
+    "t2": "Long Beach St.",
+    "r2": 257,
+    "neutral": false,
+    "fav": "Utah Valley",
+    "spread": 3.9,
+    "pred1": 77.0,
+    "pred2": 73.1,
+    "vegas": "Utah Valley -6.5",
+    "val_pick": "Long Beach St. +6.5",
+    "val_edge": 2.6,
+    "val_type": "Dog Edge",
+    "model_version": "v1.1-4factor",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
+  },
+  "2026-12-03|Grambling St.|Howard": {
+    "date": "2026-12-03",
+    "date_label": "Thu, Dec 3",
+    "t1": "Grambling St.",
+    "r1": 251,
+    "t2": "Howard",
+    "r2": 168,
+    "neutral": false,
+    "fav": "Howard",
+    "spread": 6.1,
+    "pred1": 68.4,
+    "pred2": 74.5,
+    "vegas": "Howard -9.5",
+    "val_pick": "Grambling St. +9.5",
+    "val_edge": 3.4,
+    "val_type": "Dog Edge",
+    "model_version": "v1.1-4factor",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
+  },
+  "2026-12-03|South Dakota|North Florida": {
+    "date": "2026-12-03",
+    "date_label": "Thu, Dec 3",
+    "t1": "South Dakota",
+    "r1": 281,
+    "t2": "North Florida",
+    "r2": 293,
+    "neutral": false,
+    "fav": "South Dakota",
+    "spread": 0.3,
+    "pred1": 83.2,
+    "pred2": 82.9,
+    "vegas": "North Florida -1.5",
+    "val_pick": "South Dakota +1.5",
+    "val_edge": 1.8,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
     "ats_res": "PENDING",
