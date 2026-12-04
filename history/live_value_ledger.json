@@ -3800,10 +3800,10 @@
     "val_edge": 2.6,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 68,
+    "p2": 80,
+    "winner": "Long Beach St."
   },
   "2026-12-03|Grambling St.|Howard": {
     "date": "2026-12-03",
@@ -3822,10 +3822,10 @@
     "val_edge": 3.4,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 71,
+    "p2": 81,
+    "winner": "Howard"
   },
   "2026-12-03|South Dakota|North Florida": {
     "date": "2026-12-03",
@@ -3843,6 +3843,28 @@
     "val_pick": "South Dakota +1.5",
     "val_edge": 1.8,
     "val_type": "Flip",
+    "model_version": "v1.1-4factor",
+    "ats_res": "W",
+    "p1": 78,
+    "p2": 67,
+    "winner": "South Dakota"
+  },
+  "2026-12-04|Grambling St.|Tennessee St.": {
+    "date": "2026-12-04",
+    "date_label": "Fri, Dec 4",
+    "t1": "Grambling St.",
+    "r1": 255,
+    "t2": "Tennessee St.",
+    "r2": 195,
+    "neutral": true,
+    "fav": "Tennessee St.",
+    "spread": 3.3,
+    "pred1": 76.2,
+    "pred2": 79.5,
+    "vegas": "Tennessee St. -7.5",
+    "val_pick": "Grambling St. +7.5",
+    "val_edge": 4.2,
+    "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
     "ats_res": "PENDING",
     "p1": null,
