@@ -3888,10 +3888,10 @@
     "val_edge": 2.5,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 74,
+    "p2": 91,
+    "winner": "Michigan"
   },
   "2026-12-05|Saint Mary's|Oklahoma St.": {
     "date": "2026-12-05",
@@ -3910,10 +3910,10 @@
     "val_edge": 4.8,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 65,
+    "p2": 87,
+    "winner": "Oklahoma St."
   },
   "2026-12-05|USC|Oregon": {
     "date": "2026-12-05",
@@ -3954,10 +3954,10 @@
     "val_edge": 2.4,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 76,
+    "p2": 73,
+    "winner": "TCU"
   },
   "2026-12-05|Memphis|Baylor": {
     "date": "2026-12-05",
@@ -3976,10 +3976,10 @@
     "val_edge": 2.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 76,
+    "p2": 90,
+    "winner": "Baylor"
   },
   "2026-12-05|Santa Clara|Grand Canyon": {
     "date": "2026-12-05",
@@ -4020,10 +4020,10 @@
     "val_edge": 2.7,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 67,
+    "p2": 76,
+    "winner": "Utah"
   },
   "2026-12-05|Penn|Temple": {
     "date": "2026-12-05",
@@ -4064,10 +4064,10 @@
     "val_edge": 3.2,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 91,
+    "p2": 77,
+    "winner": "Ohio"
   },
   "2026-12-05|Florida Gulf Coast|Pepperdine": {
     "date": "2026-12-05",
@@ -4108,10 +4108,10 @@
     "val_edge": 3.0,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 79,
+    "p2": 85,
+    "winner": "East Carolina"
   },
   "2026-12-05|Drexel|La Salle": {
     "date": "2026-12-05",
@@ -4130,10 +4130,10 @@
     "val_edge": 3.1,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 74,
+    "winner": "La Salle"
   },
   "2026-12-05|Youngstown St.|Robert Morris": {
     "date": "2026-12-05",
@@ -4152,10 +4152,10 @@
     "val_edge": 2.8,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 69,
+    "p2": 59,
+    "winner": "Youngstown St."
   },
   "2026-12-05|Denver|SIU Edwardsville": {
     "date": "2026-12-05",
@@ -4196,10 +4196,10 @@
     "val_edge": 3.1,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 71,
+    "p2": 74,
+    "winner": "Lehigh"
   },
   "2026-12-05|Northern Kentucky|Detroit Mercy": {
     "date": "2026-12-05",
@@ -4218,9 +4218,9 @@
     "val_edge": 3.5,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 69,
+    "p2": 63,
+    "winner": "Northern Kentucky"
   }
 }
