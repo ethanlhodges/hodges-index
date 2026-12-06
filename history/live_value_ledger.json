@@ -3932,10 +3932,10 @@
     "val_edge": 2.8,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 81,
+    "p2": 75,
+    "winner": "USC"
   },
   "2026-12-05|TCU|Notre Dame": {
     "date": "2026-12-05",
@@ -3998,10 +3998,10 @@
     "val_edge": 3.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 78,
+    "p2": 83,
+    "winner": "Grand Canyon"
   },
   "2026-12-05|Washington|Utah": {
     "date": "2026-12-05",
@@ -4042,10 +4042,10 @@
     "val_edge": 3.5,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 94,
+    "p2": 88,
+    "winner": "Penn"
   },
   "2026-12-05|Ohio|Central Michigan": {
     "date": "2026-12-05",
@@ -4086,10 +4086,10 @@
     "val_edge": 5.4,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 67,
+    "p2": 75,
+    "winner": "Pepperdine"
   },
   "2026-12-05|Radford|East Carolina": {
     "date": "2026-12-05",
@@ -4174,10 +4174,10 @@
     "val_edge": 2.1,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 56,
+    "p2": 58,
+    "winner": "SIU Edwardsville"
   },
   "2026-12-05|Monmouth|Lehigh": {
     "date": "2026-12-05",
@@ -4222,5 +4222,49 @@
     "p1": 69,
     "p2": 63,
     "winner": "Northern Kentucky"
+  },
+  "2026-12-06|Louisiana Tech|Jacksonville St.": {
+    "date": "2026-12-06",
+    "date_label": "Sun, Dec 6",
+    "t1": "Louisiana Tech",
+    "r1": 185,
+    "t2": "Jacksonville St.",
+    "r2": 202,
+    "neutral": false,
+    "fav": "Louisiana Tech",
+    "spread": 0.1,
+    "pred1": 68.3,
+    "pred2": 68.2,
+    "vegas": "Jacksonville St. -2.5",
+    "val_pick": "Louisiana Tech +2.5",
+    "val_edge": 2.6,
+    "val_type": "Flip",
+    "model_version": "v1.1-4factor",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
+  },
+  "2026-12-06|Brown|Central Connecticut": {
+    "date": "2026-12-06",
+    "date_label": "Sun, Dec 6",
+    "t1": "Brown",
+    "r1": 309,
+    "t2": "Central Connecticut",
+    "r2": 319,
+    "neutral": true,
+    "fav": "Brown",
+    "spread": 1.0,
+    "pred1": 65.5,
+    "pred2": 64.5,
+    "vegas": "Brown -4.5",
+    "val_pick": "Central Connecticut +4.5",
+    "val_edge": 3.5,
+    "val_type": "Dog Edge",
+    "model_version": "v1.1-4factor",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
   }
 }
