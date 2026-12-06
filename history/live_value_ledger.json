@@ -4262,9 +4262,9 @@
     "val_edge": 3.5,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 65,
+    "p2": 76,
+    "winner": "Central Connecticut"
   }
 }
