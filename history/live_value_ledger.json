@@ -4636,10 +4636,10 @@
     "val_edge": 1.9,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 69,
+    "p2": 84,
+    "winner": "Delaware"
   },
   "2026-12-10|Cal St. Fullerton|Idaho St.": {
     "date": "2026-12-10",
@@ -4658,10 +4658,10 @@
     "val_edge": 2.2,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 81,
+    "p2": 51,
+    "winner": "Cal St. Fullerton"
   },
   "2026-12-10|Lamar|Portland": {
     "date": "2026-12-10",
@@ -4680,10 +4680,10 @@
     "val_edge": 5.4,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 79,
+    "p2": 88,
+    "winner": "Portland"
   },
   "2026-12-10|UNC Asheville|St. Thomas": {
     "date": "2026-12-10",
@@ -4701,6 +4701,28 @@
     "val_pick": "UNC Asheville +11.5",
     "val_edge": 3.1,
     "val_type": "Dog Edge",
+    "model_version": "v1.1-4factor",
+    "ats_res": "W",
+    "p1": 75,
+    "p2": 82,
+    "winner": "St. Thomas"
+  },
+  "2026-12-11|Wyoming|Colorado St.": {
+    "date": "2026-12-11",
+    "date_label": "Fri, Dec 11",
+    "t1": "Wyoming",
+    "r1": 71,
+    "t2": "Colorado St.",
+    "r2": 114,
+    "neutral": false,
+    "fav": "Wyoming",
+    "spread": 3.9,
+    "pred1": 77.5,
+    "pred2": 73.6,
+    "vegas": "Colorado St. -1.5",
+    "val_pick": "Wyoming +1.5",
+    "val_edge": 5.4,
+    "val_type": "Flip",
     "model_version": "v1.1-4factor",
     "ats_res": "PENDING",
     "p1": null,
