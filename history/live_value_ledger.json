@@ -4768,10 +4768,10 @@
     "val_edge": 2.3,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 85,
+    "p2": 88,
+    "winner": "Notre Dame"
   },
   "2026-12-12|Saint Mary's|New Mexico": {
     "date": "2026-12-12",
@@ -4812,10 +4812,10 @@
     "val_edge": 1.7,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 79,
+    "p2": 71,
+    "winner": "North Carolina"
   },
   "2026-12-12|Clemson|TCU": {
     "date": "2026-12-12",
@@ -4856,10 +4856,10 @@
     "val_edge": 2.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 92,
+    "p2": 69,
+    "winner": "High Point"
   },
   "2026-12-12|South Florida|Dayton": {
     "date": "2026-12-12",
@@ -4944,10 +4944,10 @@
     "val_edge": 3.1,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 84,
+    "p2": 96,
+    "winner": "St. Thomas"
   },
   "2026-12-12|Southeastern Louisiana|Hawaii": {
     "date": "2026-12-12",
@@ -4988,10 +4988,10 @@
     "val_edge": 2.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 44,
+    "p2": 67,
+    "winner": "Eastern Michigan"
   },
   "2026-12-12|UMBC|Wagner": {
     "date": "2026-12-12",
@@ -5010,9 +5010,9 @@
     "val_edge": 2.3,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 51,
+    "p2": 62,
+    "winner": "Wagner"
   }
 }
