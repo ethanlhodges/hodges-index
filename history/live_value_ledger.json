@@ -4746,10 +4746,10 @@
     "val_edge": 2.2,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 80,
+    "p2": 85,
+    "winner": "Texas"
   },
   "2026-12-12|Ohio St.|Notre Dame": {
     "date": "2026-12-12",
@@ -4790,10 +4790,10 @@
     "val_edge": 2.6,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 91,
+    "p2": 92,
+    "winner": "New Mexico"
   },
   "2026-12-12|North Carolina|Georgetown": {
     "date": "2026-12-12",
@@ -4834,10 +4834,10 @@
     "val_edge": 3.9,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 53,
+    "p2": 69,
+    "winner": "TCU"
   },
   "2026-12-12|High Point|Miami OH": {
     "date": "2026-12-12",
@@ -4878,10 +4878,10 @@
     "val_edge": 4.9,
     "val_type": "Flip",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 81,
+    "p2": 77,
+    "winner": "South Florida"
   },
   "2026-12-12|Central Arkansas|Colorado": {
     "date": "2026-12-12",
@@ -4900,10 +4900,10 @@
     "val_edge": 2.7,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 72,
+    "p2": 70,
+    "winner": "Central Arkansas"
   },
   "2026-12-12|UNLV|Washington St.": {
     "date": "2026-12-12",
@@ -4922,10 +4922,10 @@
     "val_edge": 3.7,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 66,
+    "p2": 72,
+    "winner": "Washington St."
   },
   "2026-12-12|Arkansas St.|St. Thomas": {
     "date": "2026-12-12",
@@ -4966,10 +4966,10 @@
     "val_edge": 2.5,
     "val_type": "Dog Edge",
     "model_version": "v1.1-4factor",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 55,
+    "p2": 81,
+    "winner": "Hawaii"
   },
   "2026-12-12|Central Michigan|Eastern Michigan": {
     "date": "2026-12-12",
@@ -5014,5 +5014,27 @@
     "p1": 51,
     "p2": 62,
     "winner": "Wagner"
+  },
+  "2026-12-13|Lipscomb|Eastern Kentucky": {
+    "date": "2026-12-13",
+    "date_label": "Sun, Dec 13",
+    "t1": "Lipscomb",
+    "r1": 269,
+    "t2": "Eastern Kentucky",
+    "r2": 291,
+    "neutral": false,
+    "fav": "Eastern Kentucky",
+    "spread": 1.2,
+    "pred1": 76.9,
+    "pred2": 78.1,
+    "vegas": "Lipscomb -1.5",
+    "val_pick": "Eastern Kentucky +1.5",
+    "val_edge": 2.7,
+    "val_type": "Flip",
+    "model_version": "v1.1-4factor",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
   }
 }
