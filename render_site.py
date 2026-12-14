@@ -235,7 +235,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div>
             <h2 class="text-sm font-bold">Mispriced Spreads · Proposed Value Bets</h2>
             <p class="text-xs mt-0.5" style="color: var(--hi-muted);">
-              Games where HodgesIndex projects significant value on the Vegas underdog (Outright Flip with 1.5–7.5 pt edge, or Competitive Underdog ≤ 12 pts with 2.5–7.0 pt edge).
+              Games where HodgesIndex projects significant value on the Vegas underdog (Outright Flip with 1.5–7.5 pt edge, or Competitive Underdog ≤ 12 pts with 2.5–7.0 pt edge; excludes #301+ bottom-tier underdogs and road back-to-backs vs. rested home teams).
               <strong>All posted picks are locked before tip-off in an append-only ledger</strong> (<code class="font-mono">history/live_value_ledger.json</code>) so model upgrades never retroactively alter past bets.
             </p>
           </div>
@@ -467,11 +467,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </p>
         <ul class="space-y-2.5 list-disc pl-5" style="color: var(--hi-muted);">
           <li><strong style="color: var(--hi-text);">Tempo-Free & Possession-Weighted:</strong> Games are evaluated per 100 possessions (<code class="text-xs font-mono">AdjO</code> and <code class="text-xs font-mono">AdjD</code>) and weighted by possessions. A separate Ridge solve computes opponent-adjusted pace (<code class="text-xs font-mono">AdjT</code>).</li>
-          <li><strong style="color: var(--hi-text);">3-Point Luck Filtering & Four-Factor Skill Layer:</strong> Using Empirical Bayes shrinkage toward the 34.0% D-I mean, 15% of single-game 3-point shooting variance is regressed back to each team's baseline before solving the ratings. On top of raw efficiency, a Stage-2 Opponent-Adjusted Four-Factor Skill layer (validated on 5,440 games of 2025–26) rewards persistent process skills (Offensive Rebounding, Turnover Margin, and eFG%) while penalizing unsustainably hot 3-point shooting.</li>
+          <li><strong style="color: var(--hi-text);">3-Point Luck Filtering & Four-Factor Skill Layer:</strong> Using Empirical Bayes shrinkage toward the 34.0% D-I mean, 15% of single-game 3-point shooting variance is regressed back to each team's baseline before solving the ratings. On top of raw efficiency, a Stage-2 Opponent-Adjusted Four-Factor Skill layer (validated on 5,440 games of 2025–26 and scaled by projected game tempo) rewards persistent process skills (Offensive Rebounding, Turnover Margin, and eFG%) while penalizing unsustainably hot 3-point shooting.</li>
           <li><strong style="color: var(--hi-text);">Expectation-Anchored Garbage-Time Cap & Recency:</strong> In competitive matchups, single-game margins beyond 26 points per 100 possessions (~18 actual points) receive diminishing returns (25% slope). In heavy buy-game mismatches where the expected spread already exceeds 18 points, the cap anchors at the expected margin so favorites aren't penalized for winning by their expected spread while still discounting garbage-time run-ups beyond expectation by 75%. Games are weighted by recency (<code class="text-xs font-mono">0.9975/day</code>).</li>
-          <li><strong style="color: var(--hi-text);">Fading Preseason Priors:</strong> Early-season ratings blend a 0.95x prior from last season that decays linearly to zero by Game 14 in January. You can uncheck <em>Include prior-season weighting</em> at any time to view pure in-season ratings.</li>
+          <li><strong style="color: var(--hi-text);">Fading Preseason Priors & Conference-Mean Shrinkage:</strong> Early-season ratings blend a 0.95x prior from last season that decays linearly to zero by Game 14 in January. Residual ridge regularization (<code class="text-xs font-mono">α = 2.5</code>) shrinks teams toward 90% of their live conference mean rather than zero, stabilizing small-sample ratings without retaining prior-season bias after Game 14. You can uncheck <em>Include prior-season weighting</em> at any time to view pure in-season ratings.</li>
           <li><strong style="color: var(--hi-text);">Altitude Home Court:</strong> In addition to standard home-court advantage (+4.0 pts/100 possessions), high-elevation venues receive a learned +1.55 pts/100 adjustment.</li>
-          <li><strong style="color: var(--hi-text);">Mispriced Spreads (Value Picks):</strong> While coin-flipping every game against Vegas yields ~50% ATS, walk-forward backtesting reveals two high-edge pockets where HodgesIndex beats closing lines at <strong>61.5% ATS</strong>: (1) <em>Underdog Flips</em> where the model projects the Vegas underdog to win outright with a 1.5–7.5 pt spread edge, and (2) <em>Competitive Underdog Edges</em> where the Vegas spread is 12 points or less and the model likes the underdog by 2.5–7.0 points. Disagreements larger than 7.5 points or favorite-laying edges are excluded as they typically reflect unmodeled injury/lineup news.</li>
+          <li><strong style="color: var(--hi-text);">Mispriced Spreads (Value Picks):</strong> While coin-flipping every game against Vegas yields ~50% ATS, walk-forward backtesting reveals two validated high-edge pockets where HodgesIndex outperforms closing lines: (1) <em>Underdog Flips</em> where the model projects the Vegas underdog to win outright with a 1.5–7.5 pt spread edge, and (2) <em>Competitive Underdog Edges</em> where the Vegas spread is 12 points or less and the model likes the underdog by 2.5–7.0 points. Disagreements larger than 7.5 points, favorite-laying edges, bottom-tier underdogs ranked #301+, and road back-to-backs against rested home opponents are excluded.</li>
         </ul>
       </div>
     </section>
@@ -735,9 +735,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           const a = TEAM_MAP[g.t1], b = TEAM_MAP[g.t2];
           rk1 = a.np_rank; rk2 = b.np_rank;
           const poss = a.tempo + b.tempo - CFG.mu_tempo;
+          const ffMult = poss / (CFG.ff_base_poss || 68.5);
           const hca = g.neutral ? 0.0 : (CFG.std_hca + (b.alt ? CFG.alt_hca : 0.0));
-          p1 = (a.np_adj_o + b.np_adj_d - mu - 0.5 * hca) * (poss / 100.0) + (a.ff_o || 0) + (b.ff_d || 0);
-          p2 = (b.np_adj_o + a.np_adj_d - mu + 0.5 * hca) * (poss / 100.0) + (b.ff_o || 0) + (a.ff_d || 0);
+          p1 = (a.np_adj_o + b.np_adj_d - mu - 0.5 * hca) * (poss / 100.0) + ffMult * ((a.ff_o || 0) + (b.ff_d || 0));
+          p2 = (b.np_adj_o + a.np_adj_d - mu + 0.5 * hca) * (poss / 100.0) + ffMult * ((b.ff_o || 0) + (a.ff_d || 0));
           const diff2 = p2 - p1;
           fav = diff2 >= 0 ? g.t2 : g.t1;
           spr = Math.abs(diff2);
@@ -1082,13 +1083,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       const mu = usePrior ? SITE_DATA.mu : SITE_DATA.mu_np;
       const estPoss = a.tempo + b.tempo - CFG.mu_tempo;
+      const ffMult = estPoss / (CFG.ff_base_poss || 68.5);
 
       let hcaA = 0.0;
       if (simLoc === 'home_a') hcaA = CFG.std_hca + (a.alt ? CFG.alt_hca : 0.0);
       else if (simLoc === 'home_b') hcaA = -(CFG.std_hca + (b.alt ? CFG.alt_hca : 0.0));
 
-      const ffA = (a.ff_o || 0) + (b.ff_d || 0);
-      const ffB = (b.ff_o || 0) + (a.ff_d || 0);
+      const ffA = ffMult * ((a.ff_o || 0) + (b.ff_d || 0));
+      const ffB = ffMult * ((b.ff_o || 0) + (a.ff_d || 0));
       const ffDiff = ffA - ffB;
 
       const ptsA = (va.adj_o + vb.adj_d - mu + 0.5 * hcaA) * (estPoss / 100.0) + ffA;

@@ -22,7 +22,7 @@ from kenpom_engine import (
 
 HISTORY_DIR = DATA_DIR / "history"
 LIVE_LEDGER_PATH = HISTORY_DIR / "live_value_ledger.json"
-MODEL_VERSION = "v1.1-4factor"
+MODEL_VERSION = "v1.2-confshrink"
 
 
 def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
@@ -36,6 +36,9 @@ def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
     std_hca = PRODUCTION_CONFIG["std_hca"]
     alt_hca = PRODUCTION_CONFIG["alt_hca"]
     prob_sigma = PRODUCTION_CONFIG["prob_sigma"]
+    ff_base_poss = PRODUCTION_CONFIG["ff_base_poss"]
+    val_max_dog_rank = PRODUCTION_CONFIG["val_max_dog_rank"]
+    val_exclude_road_b2b = PRODUCTION_CONFIG["val_exclude_road_b2b"]
 
     all_dates = sorted({g["date"] for g in games_27})
     days_payload = []
@@ -122,6 +125,8 @@ def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
                 eb_3p_prior_mean=PRODUCTION_CONFIG["eb_3p_prior_mean"],
                 altitude_boost=PRODUCTION_CONFIG["altitude_boost"],
                 ref_date=dt_obj,
+                conf_shrink=PRODUCTION_CONFIG["conf_shrink"],
+                conf_shrink_damping=PRODUCTION_CONFIG["conf_shrink_damping"],
             )
             mu = res["mu"]
             mu_tempo = res["mu_tempo"]
@@ -153,6 +158,11 @@ def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
                 for r in rankings_snapshot
             }
 
+        last_played = {}
+        for pg in prior_games:
+            last_played[pg["t1"]] = pg["dt"]
+            last_played[pg["t2"]] = pg["dt"]
+
         day_picks = []
         day_hits = 0
         day_ats_w = 0
@@ -167,12 +177,13 @@ def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
             t1, t2 = g["t1"], g["t2"]
             r1, r2 = tmap[t1], tmap[t2]
             est_poss = r1["tempo"] + r2["tempo"] - mu_tempo
+            ff_mult = est_poss / ff_base_poss
             hca = 0.0 if g["neutral"] else (std_hca + (alt_hca if r2["alt"] else 0.0))
 
             o1 = r1["adj_o"] + r2["adj_d"] - mu - 0.5 * hca
             o2 = r2["adj_o"] + r1["adj_d"] - mu + 0.5 * hca
-            pred1 = round(o1 * (est_poss / 100.0) + r1["ff_o"] + r2["ff_d"], 1)
-            pred2 = round(o2 * (est_poss / 100.0) + r2["ff_o"] + r1["ff_d"], 1)
+            pred1 = round(o1 * (est_poss / 100.0) + ff_mult * (r1["ff_o"] + r2["ff_d"]), 1)
+            pred2 = round(o2 * (est_poss / 100.0) + ff_mult * (r2["ff_o"] + r1["ff_d"]), 1)
             pred_margin2 = pred2 - pred1
 
             z = pred_margin2 / prob_sigma
@@ -222,11 +233,23 @@ def build_walk_forward_history(meta_27, games_27, priors_26, mu_26, vegas_map):
                         ats_pick = f"{t1} {'-' + str(v_spr) if v_fav == t1 else '+' + str(v_spr)}"
 
                     # Identify high-value mispriced spreads (Underdog Flips or Competitive Dog Edges)
+                    picked_team = t2 if pick_t2 else t1
+                    picked_rank = r2["rank"] if picked_team == t2 else r1["rank"]
+                    rest1 = (dt_obj - last_played[t1]).days if t1 in last_played else 7
+                    rest2 = (dt_obj - last_played[t2]).days if t2 in last_played else 7
+                    is_road_b2b = (
+                        val_exclude_road_b2b
+                        and (not g["neutral"])
+                        and (picked_team == t1)
+                        and (rest1 == 1)
+                        and (rest2 >= 2)
+                    )
+                    passes_guardrails = (picked_rank <= val_max_dog_rank) and (not is_road_b2b)
                     backing_dog = (pick_t2 and v_fav == t1) or ((not pick_t2) and v_fav == t2)
                     is_flip = (fav != v_fav and 1.5 <= val_edge <= 7.5)
                     is_dog_val = (backing_dog and 2.5 <= val_edge <= 7.0 and v_spr <= 12.0)
-                    is_value = bool(is_flip or is_dog_val)
-                    val_type = "Flip" if is_flip else ("Dog Edge" if is_dog_val else "")
+                    is_value = bool((is_flip or is_dog_val) and passes_guardrails)
+                    val_type = ("Flip" if is_flip else "Dog Edge") if is_value else ""
 
                     if actual_margin2 == v_m2:
                         ats_res = "P"
@@ -388,6 +411,8 @@ def build_site_payload():
         eb_3p_prior_att=PRODUCTION_CONFIG["eb_3p_prior_att"],
         eb_3p_prior_mean=PRODUCTION_CONFIG["eb_3p_prior_mean"],
         altitude_boost=PRODUCTION_CONFIG["altitude_boost"],
+        conf_shrink=PRODUCTION_CONFIG["conf_shrink"],
+        conf_shrink_damping=PRODUCTION_CONFIG["conf_shrink_damping"],
     )
 
     # Pure 2026-27 Only (No Preseason Prior) solve for toggleable view
@@ -403,6 +428,8 @@ def build_site_payload():
         eb_3p_prior_att=PRODUCTION_CONFIG["eb_3p_prior_att"],
         eb_3p_prior_mean=PRODUCTION_CONFIG["eb_3p_prior_mean"],
         altitude_boost=PRODUCTION_CONFIG["altitude_boost"],
+        conf_shrink=PRODUCTION_CONFIG["conf_shrink"],
+        conf_shrink_damping=PRODUCTION_CONFIG["conf_shrink_damping"],
     )
 
     mu = model_27["mu"]
@@ -411,6 +438,9 @@ def build_site_payload():
     std_hca = PRODUCTION_CONFIG["std_hca"]
     alt_hca = PRODUCTION_CONFIG["alt_hca"]
     prob_sigma = PRODUCTION_CONFIG["prob_sigma"]
+    ff_base_poss = PRODUCTION_CONFIG["ff_base_poss"]
+    val_max_dog_rank = PRODUCTION_CONFIG["val_max_dog_rank"]
+    val_exclude_road_b2b = PRODUCTION_CONFIG["val_exclude_road_b2b"]
 
     # Rank Offense & Defense (With Prior)
     teams_raw = model_27["rankings"]
@@ -512,6 +542,25 @@ def build_site_payload():
     vegas_path = DATA_DIR / "vegas_lines_2027.json"
     vegas_map = json.loads(vegas_path.read_text()) if vegas_path.exists() else {}
 
+    team_game_dates = {t: set() for t in meta_27}
+    for g_done in games_27:
+        gd = g_done["dt"].date()
+        team_game_dates[g_done["t1"]].add(gd)
+        team_game_dates[g_done["t2"]].add(gd)
+    for g_raw in raw_sked:
+        if g_raw[6] == 99:
+            continue
+        rt1, rt2 = g_raw[8], g_raw[14]
+        if rt1 not in team_game_dates or rt2 not in team_game_dates:
+            continue
+        try:
+            rd = datetime.strptime(str(g_raw[1]), "%m/%d/%y").date()
+        except ValueError:
+            continue
+        if rd >= eastern_today:
+            team_game_dates[rt1].add(rd)
+            team_game_dates[rt2].add(rd)
+
     slate_games = []
     team_info_map = {r["team"]: r for r in teams_list}
 
@@ -528,6 +577,7 @@ def build_site_payload():
         is_final = isinstance(g[50], list) and len(g[50]) >= 35
 
         est_poss = r1["tempo"] + r2["tempo"] - mu_tempo
+        ff_mult = est_poss / ff_base_poss
 
         hca_game = 0.0
         if not is_neutral:
@@ -536,8 +586,8 @@ def build_site_payload():
         ortg1 = r1["adj_o"] + r2["adj_d"] - mu - 0.5 * hca_game
         ortg2 = r2["adj_o"] + r1["adj_d"] - mu + 0.5 * hca_game
 
-        pred_pts1 = round(ortg1 * (est_poss / 100.0) + r1["ff_o"] + r2["ff_d"], 1)
-        pred_pts2 = round(ortg2 * (est_poss / 100.0) + r2["ff_o"] + r1["ff_d"], 1)
+        pred_pts1 = round(ortg1 * (est_poss / 100.0) + ff_mult * (r1["ff_o"] + r2["ff_d"]), 1)
+        pred_pts2 = round(ortg2 * (est_poss / 100.0) + ff_mult * (r2["ff_o"] + r1["ff_d"]), 1)
         margin2 = pred_pts2 - pred_pts1
 
         z = margin2 / prob_sigma
@@ -548,7 +598,13 @@ def build_site_payload():
         spread_val = round(abs(margin2), 1)
         thrill_score = round(0.5 * (r1["adj_em"] + r2["adj_em"]) - 0.35 * spread_val, 2)
 
-        d_iso = datetime.strptime(d_str, "%m/%d/%y").strftime("%Y-%m-%d")
+        g_date = datetime.strptime(d_str, "%m/%d/%y").date()
+        d_iso = g_date.strftime("%Y-%m-%d")
+        prev1 = [d for d in team_game_dates[t1] if d < g_date]
+        prev2 = [d for d in team_game_dates[t2] if d < g_date]
+        rest1 = (g_date - max(prev1)).days if prev1 else 7
+        rest2 = (g_date - max(prev2)).days if prev2 else 7
+
         v_info = vegas_map.get(f"{d_iso}|{t1}|{t2}")
         vegas_str = ""
         is_value = False
@@ -563,10 +619,20 @@ def build_site_payload():
             v_m2 = v_spr if v_fav == t2 else -v_spr
             val_edge = round(abs(margin2 - v_m2), 1)
             pick_t2 = margin2 > v_m2
+            picked_team = t2 if pick_t2 else t1
+            picked_rank = r2["rank"] if picked_team == t2 else r1["rank"]
+            is_road_b2b = (
+                val_exclude_road_b2b
+                and (not is_neutral)
+                and (picked_team == t1)
+                and (rest1 == 1)
+                and (rest2 >= 2)
+            )
+            passes_guardrails = (picked_rank <= val_max_dog_rank) and (not is_road_b2b)
             backing_dog = (pick_t2 and v_fav == t1) or ((not pick_t2) and v_fav == t2)
             is_flip = (fav_team != v_fav and 1.5 <= val_edge <= 7.5)
             is_dog_val = (backing_dog and 2.5 <= val_edge <= 7.0 and v_spr <= 12.0)
-            is_value = bool(is_flip or is_dog_val)
+            is_value = bool((is_flip or is_dog_val) and passes_guardrails)
             if is_value:
                 val_pick = f"{v_dog} +{v_spr:.1f}"
                 val_type = "Flip" if is_flip else "Dog Edge"
@@ -721,6 +787,7 @@ def build_site_payload():
             "alt_hca": alt_hca,
             "prob_sigma": prob_sigma,
             "mu_tempo": round(mu_tempo, 1),
+            "ff_base_poss": ff_base_poss,
         },
         "kpis": {
             "no1": top1,

@@ -30,7 +30,9 @@ HIGH_ALTITUDE_TEAMS = {
 }
 
 PRODUCTION_CONFIG = {
-    "zero_ridge_alpha": 1.5,
+    "zero_ridge_alpha": 2.5,
+    "conf_shrink": True,
+    "conf_shrink_damping": 0.90,
     "recency_decay": 0.9975,
     "margin_cap": 26.0,         # ~18 actual points in a 70-poss game (expectation-anchored for mismatches)
     "three_pt_luck_weight": 0.15,
@@ -50,6 +52,7 @@ PRODUCTION_CONFIG = {
     "std_hca": 4.0,
     "alt_hca": 1.55,
     # Stage-2 Opponent-Adjusted Four-Factor Skill Layer (trained strictly on 5,440 games of 2025-26)
+    "ff_base_poss": 68.5,
     "ff_ridge_alpha": 8.0,
     "ff_weights": {
         "orb": 0.2228,
@@ -58,6 +61,9 @@ PRODUCTION_CONFIG = {
         "efg": 0.1715,
         "tp": -0.2763,
     },
+    # Pre-game Value Pick Guardrails
+    "val_max_dog_rank": 300,
+    "val_exclude_road_b2b": True,
 }
 
 
@@ -163,6 +169,8 @@ def solve_model(
     altitude_boost=True,
     possession_weighted=True,
     ref_date=None,
+    conf_shrink=False,
+    conf_shrink_damping=0.90,
 ):
     """
     Vectorized Weighted Ridge Regression solver for:
@@ -329,6 +337,7 @@ def solve_model(
         eff_zero_alpha = max(0.25, zero_ridge_alpha - prior_weight)
         tot_reg = eff_zero_alpha + prior_weight
     else:
+        eff_zero_alpha = zero_ridge_alpha
         tot_reg = zero_ridge_alpha
     idx_teams = np.arange(n_teams)
     A[idx_teams, idx_teams] += tot_reg
@@ -357,6 +366,28 @@ def solve_model(
         b[alt_idx] += alt_pw * PRODUCTION_CONFIG["alt_prior_per_side"]
 
     params = np.linalg.solve(A, b)
+    if conf_shrink and eff_zero_alpha > 0.0:
+        conf_groups = {}
+        for i, t in enumerate(teams):
+            conf_groups.setdefault(team_meta[t]["conf"], []).append(i)
+
+        def _conf_means(vec):
+            out = np.zeros(n_teams, dtype=np.float64)
+            for conf_name, idxs in conf_groups.items():
+                if len(idxs) >= 3 and conf_name != "Ind":
+                    out[idxs] = float(np.mean(vec[idxs]))
+            return out
+
+        off_d1 = params[:n_teams] - float(np.mean(params[:n_teams]))
+        def_d1 = params[n_teams : 2 * n_teams] - float(np.mean(params[n_teams : 2 * n_teams]))
+        c_o = conf_shrink_damping * _conf_means(off_d1)
+        c_d = conf_shrink_damping * _conf_means(def_d1)
+
+        b_pass2 = b.copy()
+        b_pass2[:n_teams] += eff_zero_alpha * c_o
+        b_pass2[n_teams : 2 * n_teams] += eff_zero_alpha * c_d
+        params = np.linalg.solve(A, b_pass2)
+
     off_d = params[:n_teams]
     def_d = params[n_teams : 2 * n_teams]
 
