@@ -5762,5 +5762,27 @@
     "p1": null,
     "p2": null,
     "winner": ""
+  },
+  "2026-12-21|Howard|Nebraska Omaha": {
+    "date": "2026-12-21",
+    "date_label": "Mon, Dec 21",
+    "t1": "Howard",
+    "r1": 232,
+    "t2": "Nebraska Omaha",
+    "r2": 243,
+    "neutral": true,
+    "fav": "Howard",
+    "spread": 0.4,
+    "pred1": 70.8,
+    "pred2": 70.4,
+    "vegas": "Howard -3.5",
+    "val_pick": "Nebraska Omaha +3.5",
+    "val_edge": 3.1,
+    "val_type": "Dog Edge",
+    "model_version": "v1.2-confshrink",
+    "ats_res": "PENDING",
+    "p1": null,
+    "p2": null,
+    "winner": ""
   }
 }
