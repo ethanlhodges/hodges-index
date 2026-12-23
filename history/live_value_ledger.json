@@ -5802,10 +5802,10 @@
     "val_edge": 3.3,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 73,
+    "winner": "Villanova"
   },
   "2026-12-22|Southern Illinois|Drake": {
     "date": "2026-12-22",
@@ -5824,10 +5824,10 @@
     "val_edge": 4.5,
     "val_type": "Dog Edge",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 70,
+    "p2": 79,
+    "winner": "Drake"
   },
   "2026-12-22|Temple|Princeton": {
     "date": "2026-12-22",
@@ -5846,10 +5846,10 @@
     "val_edge": 3.0,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 78,
+    "p2": 67,
+    "winner": "Temple"
   },
   "2026-12-22|Elon|Radford": {
     "date": "2026-12-22",
@@ -5867,6 +5867,28 @@
     "val_pick": "Radford +1.5",
     "val_edge": 3.9,
     "val_type": "Flip",
+    "model_version": "v1.2-confshrink",
+    "ats_res": "W",
+    "p1": 73,
+    "p2": 77,
+    "winner": "Radford"
+  },
+  "2026-12-23|Boise St.|New Mexico": {
+    "date": "2026-12-23",
+    "date_label": "Wed, Dec 23",
+    "t1": "Boise St.",
+    "r1": 83,
+    "t2": "New Mexico",
+    "r2": 86,
+    "neutral": true,
+    "fav": "New Mexico",
+    "spread": 0.0,
+    "pred1": 83.1,
+    "pred2": 83.1,
+    "vegas": "New Mexico -2.5",
+    "val_pick": "Boise St. +2.5",
+    "val_edge": 2.5,
+    "val_type": "Dog Edge",
     "model_version": "v1.2-confshrink",
     "ats_res": "PENDING",
     "p1": null,
