@@ -5890,9 +5890,9 @@
     "val_edge": 2.5,
     "val_type": "Dog Edge",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 61,
+    "p2": 73,
+    "winner": "New Mexico"
   }
 }
