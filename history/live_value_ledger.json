@@ -5956,9 +5956,9 @@
     "val_edge": 4.6,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 75,
+    "p2": 51,
+    "winner": "Harvard"
   }
 }
