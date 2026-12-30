@@ -6044,10 +6044,10 @@
     "val_edge": 5.4,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 59,
+    "p2": 60,
+    "winner": "Rice"
   },
   "2026-12-30|Lindenwood|SIU Edwardsville": {
     "date": "2026-12-30",
