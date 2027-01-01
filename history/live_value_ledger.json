@@ -6088,10 +6088,10 @@
     "val_edge": 2.1,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "L",
+    "p1": 81,
+    "p2": 91,
+    "winner": "Creighton"
   },
   "2026-12-31|Middle Tennessee|Jacksonville St.": {
     "date": "2026-12-31",
@@ -6110,10 +6110,10 @@
     "val_edge": 2.8,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
-    "ats_res": "PENDING",
-    "p1": null,
-    "p2": null,
-    "winner": ""
+    "ats_res": "W",
+    "p1": 61,
+    "p2": 62,
+    "winner": "Jacksonville St."
   },
   "2026-12-31|Cal St. Bakersfield|Utah Valley": {
     "date": "2026-12-31",
@@ -6130,6 +6130,28 @@
     "vegas": "Utah Valley -5.5",
     "val_pick": "Cal St. Bakersfield +5.5",
     "val_edge": 5.7,
+    "val_type": "Flip",
+    "model_version": "v1.2-confshrink",
+    "ats_res": "L",
+    "p1": 64,
+    "p2": 77,
+    "winner": "Utah Valley"
+  },
+  "2027-01-01|Illinois Chicago|Belmont": {
+    "date": "2027-01-01",
+    "date_label": "Fri, Jan 1",
+    "t1": "Illinois Chicago",
+    "r1": 144,
+    "t2": "Belmont",
+    "r2": 181,
+    "neutral": false,
+    "fav": "Belmont",
+    "spread": 0.0,
+    "pred1": 66.3,
+    "pred2": 66.3,
+    "vegas": "Illinois Chicago -1.5",
+    "val_pick": "Belmont +1.5",
+    "val_edge": 1.5,
     "val_type": "Flip",
     "model_version": "v1.2-confshrink",
     "ats_res": "PENDING",
